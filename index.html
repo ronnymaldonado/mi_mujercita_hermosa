@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Anahí 🌸</title>
+
+<style>
+
+html,body{
+margin:0;
+padding:0;
+width:100%;
+height:100%;
+overflow:hidden;
+font-family:Arial;
+color:white;
+text-align:center;
+
+/* FONDO GALAXIA OSCURO */
+background: radial-gradient(circle at bottom, #0b0c2a 0%, #000000 80%);
+}
+
+/* MENSAJE CENTRAL */
+
+#mensaje{
+position:absolute;
+top:40%;
+left:50%;
+transform:translate(-50%,-50%);
+font-size:42px;
+
+text-shadow:
+0 0 10px #ff9ff3,
+0 0 20px #ff9ff3,
+0 0 40px #c77dff;
+}
+
+/* ESTRELLAS */
+
+.estrella{
+position:absolute;
+width:2px;
+height:2px;
+background:white;
+border-radius:50%;
+opacity:0.8;
+}
+
+/* ESTRELLAS FUGACES */
+
+.estrella-fugaz{
+position:absolute;
+width:3px;
+height:3px;
+background:white;
+border-radius:50%;
+
+box-shadow:
+0 0 6px white,
+0 0 20px white,
+0 0 40px white;
+
+animation:shoot linear forwards;
+}
+
+@keyframes shoot{
+
+0%{
+transform:translateX(-100px);
+opacity:1;
+}
+
+100%{
+transform:translateX(120vw);
+opacity:0;
+}
+
+}
+
+/* FLORES */
+
+.flor{
+position:absolute;
+font-size:32px;
+animation:caer linear infinite;
+}
+
+@keyframes caer{
+
+0%{
+transform:translateY(-10vh) rotate(0deg);
+}
+
+100%{
+transform:translateY(110vh) rotate(360deg);
+}
+
+}
+
+/* FRASES */
+
+.frase{
+position:absolute;
+font-size:20px;
+color:#ffd6ff;
+animation:flotar 14s linear forwards;
+text-shadow:0 0 10px #ff9ff3;
+}
+
+@keyframes flotar{
+
+0%{
+transform:translateY(100vh);
+opacity:0;
+}
+
+40%{
+opacity:1;
+}
+
+100%{
+transform:translateY(-20vh);
+opacity:0;
+}
+
+}
+
+/* CORAZONES */
+
+.corazon{
+position:absolute;
+font-size:20px;
+pointer-events:none;
+animation:subir 2s linear forwards;
+}
+
+@keyframes subir{
+
+0%{
+transform:scale(0.5);
+opacity:1;
+}
+
+100%{
+transform:translateY(-80px) scale(1.5);
+opacity:0;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="mensaje">
+
+Feliz Día de la Mujer 🌸<br>
+Para mi hermosa Anahí 💜✨
+
+</div>
+
+<script>
+
+/* CREAR ESTRELLAS */
+
+for(let i=0;i<250;i++){
+
+let estrella=document.createElement("div");
+
+estrella.className="estrella";
+
+estrella.style.left=Math.random()*100+"vw";
+estrella.style.top=Math.random()*100+"vh";
+
+document.body.appendChild(estrella);
+
+}
+
+/* ESTRELLAS FUGACES */
+
+function crearEstrellaFugaz(){
+
+let estrella=document.createElement("div");
+
+estrella.className="estrella-fugaz";
+
+estrella.style.top=Math.random()*80+"vh";
+estrella.style.left="-50px";
+
+estrella.style.animationDuration=(2+Math.random()*2)+"s";
+
+document.body.appendChild(estrella);
+
+setTimeout(()=>{
+estrella.remove();
+},4000);
+
+}
+
+setInterval(crearEstrellaFugaz,1800);
+
+/* FLORES */
+
+const flores=["🌸","🌺","🌷","🌹","💐","🌼"];
+
+/* FRASES */
+
+const frases=[
+
+"Eres una mujer increíble 💜",
+"Tu sonrisa ilumina mi vida ✨",
+"Gracias por existir Anahí ❤️",
+"Tu corazón es tan bonito como estas flores 🌸",
+"Eres muy especial para mí 💕",
+"Siempre quiero verte feliz 🌷",
+"Tu alegría ilumina mis días ✨",
+"Eres única 💜",
+"Tu sonrisa es mi favorita 🌸",
+"Me encanta tu forma de ser 💐",
+"Eres maravillosa 🌺",
+"Tu risa me hace feliz 🥰",
+"Eres alguien muy importante para mí ❤️",
+"Tu sonrisa ilumina todo ✨",
+"Eres una persona hermosa 💜",
+"Siempre pienso en ti 🌷",
+"Me encanta hablar contigo 💐",
+"Eres especial 🌸",
+"Tu felicidad me importa ❤️",
+"Gracias por ser tú 💜",
+"Eres mi estrella favorita ⭐",
+"Tu sonrisa es magia ✨",
+"Me encanta tu risa 🌸",
+"Eres muy especial en mi vida 💜",
+"Siempre me haces sonreír 😊",
+"Eres maravillosa 🌷",
+"Tu presencia alegra mi vida 💕",
+"Eres una persona increíble 💫",
+"Siempre quiero verte feliz 🌸",
+"Tu sonrisa ilumina mi universo ⭐"
+
+];
+
+/* CREAR FLORES */
+
+function crearFlor(){
+
+let flor=document.createElement("div");
+
+flor.className="flor";
+
+flor.innerText=flores[Math.floor(Math.random()*flores.length)];
+
+flor.style.left=Math.random()*100+"vw";
+
+flor.style.animationDuration=(6+Math.random()*8)+"s";
+
+document.body.appendChild(flor);
+
+setTimeout(()=>{
+flor.remove();
+},14000);
+
+}
+
+setInterval(crearFlor,300);
+
+/* CREAR FRASES */
+
+function crearFrase(){
+
+let frase=document.createElement("div");
+
+frase.className="frase";
+
+frase.innerText=frases[Math.floor(Math.random()*frases.length)];
+
+frase.style.left=Math.random()*90+"vw";
+
+document.body.appendChild(frase);
+
+setTimeout(()=>{
+frase.remove();
+},14000);
+
+}
+
+setInterval(crearFrase,2000);
+
+/* CORAZONES */
+
+document.addEventListener("mousemove",function(e){
+
+let corazon=document.createElement("div");
+
+corazon.className="corazon";
+
+corazon.innerText="❤️";
+
+corazon.style.left=e.clientX+"px";
+corazon.style.top=e.clientY+"px";
+
+document.body.appendChild(corazon);
+
+setTimeout(()=>{
+corazon.remove();
+},2000);
+
+});
+
+</script>
+
+</body>
+</html>
+
